@@ -13,7 +13,7 @@
     @font-face {
       font-family: 'Outfit';
       src: url('./assets/fonts/outfit/Outfit-VariableFont_wght.ttf') format('truetype');
-      font-weight: 100 900;
+      font-weight: 400 600 700;
       font-style: normal;
       font-display: swap;
     }
@@ -22,133 +22,414 @@
     @font-face {
       font-family: 'YoungSerif';
       src: url('./assets/fonts/young-serif/YoungSerif-Regular.ttf') format('truetype');
-      font-weight: normal;
+      font-weight: 400;
       font-style: normal;
       font-display: swap;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas: "main";
+      place-items: center;
+      margin: 0;
+      background-color: hsl(30, 54%, 90%);
+    }
+
+    .container {
+      width: 46rem;
+      background-color: hsl(0, 0%, 100%);
+      padding: 2.5rem;
+      box-sizing: border-box;
+      border-radius: 1.5rem;
+      display: grid;
+      grid-area: main;
+      grid-template-columns: 1fr; /* Single Column Layout */
+      grid-auto-rows: min-content;
+      align-items: start;
+      gap: 2.5rem;
+    }
+
+    .header {
+      width: 100%;
+      height: 18.75rem; /* must have a definite height */
+      border-radius: 0.75rem;
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      background-image: url(./assets/images/image-omelette.jpeg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .text-area {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-rows: min-content;
+      align-items: start;
+      gap: 2rem;
+    }
+
+    .title-area {
+      display: grid;
+      grid-auto-rows: min-content;
+      align-items: start;
+      gap: 1.5rem;
+
+      & .title {
+        margin: 0;
+        color: hsl(24, 5%, 18%);
+        font-family: 'YoungSerif';
+        font-size: 2.5rem;
+        line-height: 100%;
+      }
+
+      & .title-desc {
+        margin: 0;
+        padding: 0;
+        line-height: 150%;
+        color: hsl(30, 10%, 34%);
+        font-size: 1rem;
+        font-family: 'Outfit';
+      }
+    }
+
+    .prep {
+      display: grid;
+      gap: 1rem;
+      padding: 1.5rem;
+
+      & .prep-title {
+        padding: 0;
+        margin: 0;
+        color: hsl(332, 51%, 32%);
+        font-size: 1.25rem;
+        font-family: 'Outfit';
+        font-weight: 600;
+        line-height: 100%;
+      }
+
+      & .prep-desc {
+        list-style: none;
+        padding-left: 0.5rem;
+        margin: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      & .prep-desc li::before {
+        content: '·';
+        display: inline-block;
+        width: 1rem;
+        margin-right: 1rem;
+        color: hsl(332, 51%, 32%);
+        font-weight: 700;
+      }
+
+    }
+
+    .bold-title {
+      color: hsl(332, 51%, 32%);
+      font-size: 1rem;
+      line-height: 150%;
+      font-family: 'Outfit';
+      font-weight: 700;
+    }
+
+    .normal-content {
+      color: hsl(30, 10%, 34%);
+      font-family: 'Outfit';
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 150%;
+    }
+
+    .ingredients {
+      display: grid;
+      gap: 1.5rem;
+
+      & .ingre-title {
+        padding: 0;
+        margin: 0;
+        color: hsl(14, 45%, 36%);
+        line-height: 100%;
+        font-size: 1.75rem;
+        font-family: 'YoungSerif';
+        font-weight: 400;
+      }
+
+      & .ingre-desc {
+        list-style: none;
+        padding-left: 0.5rem;
+        margin: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      & .ingre-desc li::before {
+        content: '·';
+        display: inline-block;
+        width: 1rem;
+        margin-right: 1rem;
+        color: hsl(14, 45%, 36%);
+        font-weight: 700;
+      }
+
+    }
+
+    .divider {
+      width: 100%;
+      height: 0;
+      border-bottom: calc(1 / 16 * 1rem) solid hsl(30, 18%, 87%);
+    }
+
+    .instructions {
+      display: grid;
+      gap: 1.5rem;
+
+      & .instr-title {
+        padding: 0;
+        margin: 0;
+        color: hsl(14, 45%, 36%);
+        line-height: 100%;
+        font-size: 1.75rem;
+        font-family: 'YoungSerif';
+        font-weight: 400;
+      }
+
+      & .instr-desc {
+        list-style: none;
+        padding-left: 0.5rem;
+        margin: 0;
+        display: grid;
+        gap: 0.5rem;
+        counter-reset: ingre-counter;
+
+        & li {
+          counter-increment: ingre-counter; /*automatically increments */
+          position: relative;
+          padding-left: 2rem;
+        }
+
+        & li::before {
+          content: counter(ingre-counter) ".";
+          position: absolute;
+          left: 0;
+          /* display: inline-block;
+          width: 1rem;
+          margin-right: 1rem; */
+          color: hsl(14, 45%, 36%);
+          font-weight: 700;
+        }
+
+      }
+
+    }
+
+    .nutrition {
+      display: grid;
+      gap: 1.5rem;
+
+      & .nutri-title {
+        padding: 0;
+        margin: 0;
+        color: hsl(14, 45%, 36%);
+        line-height: 100%;
+        font-size: 1.75rem;
+        font-family: 'YoungSerif';
+        font-weight: 400;
+      }
+
+      & .nutri-desc {
+        padding: 0;
+        margin: 0;
+        color: hsl(30, 10%, 34%);
+        font-size: 1rem;
+        line-height: 150%;
+        font-family: 'Outfit';
+        font-weight: 400;
+      }
+
+      & .nutri-values {
+        font-size: 1rem;
+        font-family: 'Outfit';
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+
+        & td {
+          padding-top: 0.75rem;
+          padding-bottom: 0.75rem;
+          vertical-align: middle;
+        }
+        
+        /* all tr except the last should have a border */
+        & tr:not(:last-child) {
+          border-bottom: calc(1 / 16 * 1rem) solid hsl(30, 18%, 87%);
+        }
+
+        & tr .nutri-label {
+          padding-left: 2rem;
+          padding-right: 0.5rem;
+          color: hsl(30, 10%, 34%);
+          font-weight: 400;
+        }
+
+        & tr .nutri-value {
+          padding-left: 0.5rem;
+          padding-right: 2rem;
+          color: hsl(14, 45%, 36%);
+          font-weight: 700;
+        }
+
+        & tr:first-child td {
+          padding-top: 0;
+        }
+
+        & tr:last-child td {
+          padding-bottom: 0;
+        }
+      }
+    }
+
+    @media (max-width: 375px) {
+      .container {
+        padding: 2.5rem;
+      }
     }
 
   </style>
 </head>
 <body>
-  <!-- Image, Title, & Preparation Time -->
-  <header>
-    <!-- the Top Image -->
-    <img src="./assets/images/image-omelette.jpeg" alt="">
-    <!-- H1 Title -->
-    <h1 class="title">Simple Omelette Recipe</h1>
-    <!-- Short Description of the Page -->
-    <p class="title-desc">
-      An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked 
-      to perfection, optionally filled with your choice of cheese, vegetables, or meats.
-    </p>
-    <!-- Preparation Time -->
-    <div class="prep">
-      <!-- Preparation Title -->
-      <h3 class="prep-title">Preparation time</h3>
-      <!-- Prepartion Description with Bold and Regular Texts -->
-      <ul class="prep-desc">
-        <li>
-          <span class="bold-title">Total: </span>
-          <span class="normal-content">Approximately 10 minutes</span>
-        </li>
-        <li>
-          <span class="bold-title">Preparation: </span>
-          <span class="normal-content">5 minutes</span>
-        </li>
-        <li>
-          <span class="bold-title">Cooking: </span>
-          <span class="normal-content">5 minutes</span>
-        </li>
-      </ul>
-    </div>
-  </header>
-  <!-- Ingredients & Instructions -->
-  <main>
-    <div class="ingredients">
-      <!-- Ingredients Title -->
-      <h2 class="ingre-title">Ingredients</h2>
-      <!-- Ingredients Description with Regular Texts only -->
-      <ul class="ingre-desc">
-        <li class="normal-content">2-3 large eggs</li>
-        <li class="normal-content">Salt, to taste</li>
-        <li class="normal-content">Pepper, to taste</li>
-        <li class="normal-content">1 tablespoon of butter or oil</li>
-        <li class="normal-content">Optional fillings: cheese, diced vegetables, cooked meats, herbs</li>
-      </ul>
-    </div>
-    <div class="instructions">
-      <!-- Instructions Title -->
-      <h2 class="instr-title">Instructions</h2>
-      <!-- Ingredients Description with Regular Texts only -->
-      <ol class="instr-desc">
-        <li>
-          <span class="bold-title">Beat the eggs: </span>
-          <span class="normal-content">
-            In a bowl, beat the eggs with a pinch of salt and pepper until they are well mixed. 
-            You can add a tablespoon of water or milk for a fluffier texture.
-          </span>
-        </li>
-        <li>
-          <span class="bold-title">Heat the pan: </span>
-          <span class="normal-content">
-            In a bowl, beat the eggs with a pinch of salt and pepper until they are well mixed. 
-            You can add a tablespoon of water or milk for a fluffier texture.
-          </span>
-        </li>
-        <li>
-          <span class="bold-title">Cook the omelette: /span>
-          <span class="normal-content">
-            Once the butter is melted and bubbling, pour in the eggs. Tilt the pan to ensure 
-            the eggs evenly coat the surface.
-          </span>
-        </li>
-        <li>
-          <span class="bold-title">Add fillings (optional): </span>
-          <span class="normal-content">
-            When the eggs begin to set at the edges but are still slightly runny in the 
-            middle, sprinkle your chosen fillings over one half of the omelette.
-          </span>
-        </li>
-        <li>
-          <span class="bold-title">Fold and serve: </span>
-          <span class="normal-content">
-            As the omelette continues to cook, carefully lift one edge and fold it over the 
-            fillings. Let it cook for another minute, then slide it onto a plate.
-          </span>
-        </li>
-        <li>
-          <span class="bold-title">Enjoy: </span>
-          <span class="normal-content">
-            Serve hot, with additional salt and pepper if needed.
-          </span>
-        </li>
-      </ol>
-    </div>
-    <div class="nutrition">
-      <h2 class="nutri-title">Nutrition</h2>
-      <p class="nutri-desc">
-        The table below shows nutritional values per serving without the additional fillings.
-      </p>
-      <table class="nutri-values">
-        <tbody>
-          <tr>
-            <td class="nutri-label">Calories</td>
-            <td class="nutri-value">277kcal</td>
-          </tr>
-          <tr>
-            <td class="nutri-label">Carbs</td>
-            <td class="nutri-value">0g</td>
-          </tr>
-          <tr>
-            <td class="nutri-label">Protein</td>
-            <td class="nutri-value">20g</td>
-          </tr>
-          <tr>
-            <td class="nutri-label">Fat</td>
-            <td class="nutri-value">22g</td>
-          </tr>
-        </tbody>
-      </table>
+  <main class="container">
+    <!-- Image Header -->
+    <div class="header"></div>
+    <!-- All Texts -->
+    <div class="text-area">
+      <!-- Title Area -->
+      <div class="title-area">
+        <!-- H1 Title -->
+        <h1 class="title">Simple Omelette Recipe</h1>
+        <!-- Short Description of the Page -->
+        <p class="title-desc">
+          An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked 
+          to perfection, optionally filled with your choice of cheese, vegetables, or meats.
+        </p>
+      </div>
+      <!-- Preparation Time -->
+      <div class="prep">
+        <!-- Preparation Title -->
+        <h3 class="prep-title">Preparation time</h3>
+        <!-- Prepartion Description with Bold and Regular Texts -->
+        <ul class="prep-desc">
+          <li>
+            <span class="bold-title">Total:&nbsp</span>
+            <span class="normal-content">Approximately 10 minutes</span>
+          </li>
+          <li>
+            <span class="bold-title">Preparation:&nbsp</span>
+            <span class="normal-content">5 minutes</span>
+          </li>
+          <li>
+            <span class="bold-title">Cooking:&nbsp</span>
+            <span class="normal-content">5 minutes</span>
+          </li>
+        </ul>
+      </div>
+      <div class="ingredients">
+        <!-- Ingredients Title -->
+        <h2 class="ingre-title">Ingredients</h2>
+        <!-- Ingredients Description with Regular Texts only -->
+        <ul class="ingre-desc">
+          <li class="normal-content">2-3 large eggs</li>
+          <li class="normal-content">Salt, to taste</li>
+          <li class="normal-content">Pepper, to taste</li>
+          <li class="normal-content">1 tablespoon of butter or oil</li>
+          <li class="normal-content">Optional fillings: cheese, diced vegetables, cooked meats, herbs</li>
+        </ul>
+      </div>
+      <div class="divider"></div>
+      <div class="instructions">
+        <!-- Instructions Title -->
+        <h2 class="instr-title">Instructions</h2>
+        <!-- Ingredients Description with Regular Texts only -->
+        <ol class="instr-desc">
+          <li>
+            <span class="bold-title">Beat the eggs:&nbsp</span>
+            <span class="normal-content">
+              In a bowl, beat the eggs with a pinch of salt and pepper until they are well mixed. 
+              You can add a tablespoon of water or milk for a fluffier texture.
+            </span>
+          </li>
+          <li>
+            <span class="bold-title">Heat the pan:&nbsp</span>
+            <span class="normal-content">
+              In a bowl, beat the eggs with a pinch of salt and pepper until they are well mixed. 
+              You can add a tablespoon of water or milk for a fluffier texture.
+            </span>
+          </li>
+          <li>
+            <span class="bold-title">Cook the omelette:&nbsp</span>
+            <span class="normal-content">
+              Once the butter is melted and bubbling, pour in the eggs. Tilt the pan to ensure 
+              the eggs evenly coat the surface.
+            </span>
+          </li>
+          <li>
+            <span class="bold-title">Add fillings (optional):&nbsp</span>
+            <span class="normal-content">
+              When the eggs begin to set at the edges but are still slightly runny in the 
+              middle, sprinkle your chosen fillings over one half of the omelette.
+            </span>
+          </li>
+          <li>
+            <span class="bold-title">Fold and serve:&nbsp</span>
+            <span class="normal-content">
+              As the omelette continues to cook, carefully lift one edge and fold it over the 
+              fillings. Let it cook for another minute, then slide it onto a plate.
+            </span>
+          </li>
+          <li>
+            <span class="bold-title">Enjoy:&nbsp</span>
+            <span class="normal-content">
+              Serve hot, with additional salt and pepper if needed.
+            </span>
+          </li>
+        </ol>
+      </div>
+      <div class="divider"></div>
+      <div class="nutrition">
+        <h2 class="nutri-title">Nutrition</h2>
+        <p class="nutri-desc">
+          The table below shows nutritional values per serving without the additional fillings.
+        </p>
+        <table class="nutri-values">
+          <tbody>
+            <tr>
+              <td class="nutri-label">Calories</td>
+              <td class="nutri-value">277kcal</td>
+            </tr>
+            <tr>
+              <td class="nutri-label">Carbs</td>
+              <td class="nutri-value">0g</td>
+            </tr>
+            <tr>
+              <td class="nutri-label">Protein</td>
+              <td class="nutri-value">20g</td>
+            </tr>
+            <tr>
+              <td class="nutri-label">Fat</td>
+              <td class="nutri-value">22g</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </main>
 
